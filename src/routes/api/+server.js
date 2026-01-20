@@ -21,14 +21,9 @@ export async function POST({ request }) {
         })
       }
     );
-
-    console.log('API :', `${API_URL}?key=${GOOGLE_API_KEY}`);
-    
-    const result = await response.json();
-    console.log('Request Body :', result)
+    const result = await response.json();  
     const text =
       result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-
     return json({ text });
   } catch (error) {
     console.error(error);
